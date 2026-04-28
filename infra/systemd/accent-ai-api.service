@@ -1,0 +1,29 @@
+[Unit]
+Description=AccentAI API server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=accent-ai
+Group=accent-ai
+WorkingDirectory=/opt/accent-ai
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3001
+EnvironmentFile=/etc/accent-ai/api.env
+ExecStart=/usr/bin/node /opt/accent-ai/apps/api/dist/src/server.js
+Restart=on-failure
+RestartSec=5s
+StandardOutput=journal
+StandardError=journal
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/accent-ai
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
