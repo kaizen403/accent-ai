@@ -1,0 +1,31 @@
+{
+  "name": "accent-ai",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n shared,api,desktop -c blue,green,magenta \"pnpm --filter @accent-ai/shared build --watch\" \"pnpm --filter @accent-ai/api dev\" \"pnpm --filter @accent-ai/desktop dev\"",
+    "build": "pnpm --filter @accent-ai/shared build && pnpm --filter @accent-ai/api build && pnpm --filter @accent-ai/desktop build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "build:desktop": "pnpm --filter @accent-ai/shared build && pnpm --filter @accent-ai/desktop tauri:build",
+    "build:desktop:debug": "pnpm --filter @accent-ai/shared build && pnpm --filter @accent-ai/desktop exec tauri build --debug",
+    "docker:build": "docker build -t accent-ai-api -f apps/api/Dockerfile .",
+    "docker:run": "docker run --rm -p 3001:3001 --env-file .env accent-ai-api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "vitest": "^3.1.0"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "@tailwindcss/oxide"
+    ]
+  }
+}
