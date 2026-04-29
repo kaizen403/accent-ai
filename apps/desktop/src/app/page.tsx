@@ -214,7 +214,6 @@ export default function Home() {
 
         <div className="flex-1 flex flex-col gap-10 min-w-0">
           <header className="flex items-center gap-2">
-            <span className="text-sm font-semibold tracking-tight text-foreground">AccentAI</span>
             {catalogStatus === "loading" && (
               <Loader2 className="size-3 animate-spin text-muted-foreground" />
             )}
@@ -263,7 +262,7 @@ export default function Home() {
 
               <div className={recording ? "w-full" : "w-full opacity-50 pointer-events-none"}>
                 {catalogStatus === "loading" ? (
-                  <div data-testid="catalog-skeleton" aria-busy="true" className="h-16 rounded-xl bg-muted animate-pulse" />
+                  <div data-testid="catalog-skeleton" aria-busy="true" className="h-16 rounded-xl bg-white/[0.04] animate-pulse" />
                 ) : (
                   <AccentPicker />
                 )}
@@ -274,7 +273,7 @@ export default function Home() {
                   <div className="flex items-center justify-between text-sm text-muted-foreground">
                     <span>
                       Estimated cost:{" "}
-                      <span className="font-medium text-foreground">
+                      <span className="font-medium text-red-400">
                         ~{formatCharCost(charCost)} characters
                       </span>
                     </span>

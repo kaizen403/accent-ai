@@ -53,11 +53,12 @@ describe("Home page", () => {
     vi.clearAllMocks();
   });
 
-  it("renders AccentAI wordmark", async () => {
+  it("renders the page without crashing", async () => {
     await act(async () => {
       render(<Home />);
     });
-    expect(screen.getByText("AccentAI")).toBeInTheDocument();
+    // Wordmark moved to TitleBar (layout-level), so we just verify page renders
+    expect(screen.getByRole("button", { name: /start recording/i })).toBeInTheDocument();
   });
 
   it("renders the Recorder component (start recording button)", async () => {

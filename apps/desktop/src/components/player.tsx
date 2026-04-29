@@ -36,9 +36,9 @@ export function Player({ audio, variant = "primary", label, className }: PlayerP
       barGap: 2,
       barRadius: 2,
       cursorWidth: 1,
-      cursorColor: variant === "primary" ? "#0ea5e9" : "#a3a3a3",
-      waveColor: variant === "primary" ? "#a5b4fc" : "#d4d4d8",
-      progressColor: variant === "primary" ? "#4f46e5" : "#52525b",
+      cursorColor: variant === "primary" ? "#ef4444" : "#525252",
+      waveColor: variant === "primary" ? "#3a3a3a" : "#3a3a3a",
+      progressColor: variant === "primary" ? "#ef4444" : "#52525b",
       normalize: true,
     });
     wsRef.current = ws;
@@ -67,7 +67,7 @@ export function Player({ audio, variant = "primary", label, className }: PlayerP
   }, [audio, variant]);
 
   return (
-    <div className={cn("rounded-xl border bg-card p-3 flex flex-col gap-2", className)}>
+    <div className={cn("rounded-xl border border-white/5 bg-card p-3 flex flex-col gap-2", className)}>
       {label && (
         <div className="text-xs uppercase tracking-wider text-muted-foreground px-1">{label}</div>
       )}

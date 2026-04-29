@@ -38,10 +38,10 @@ export function AccentPicker({ className }: { className?: string }) {
           >
             <Card
               className={cn(
-                "transition-all cursor-pointer hover:bg-accent/40",
+                "transition-all cursor-pointer",
                 selectedAccent === accent
-                  ? "ring-2 ring-primary scale-[1.02] bg-accent/30"
-                  : "ring-1 ring-border"
+                  ? "ring-2 ring-red-600 bg-red-950/20 scale-[1.02]"
+                  : "ring-1 ring-white/10 hover:bg-white/5"
               )}
             >
               <CardContent className="p-4 flex flex-col gap-2">
@@ -52,7 +52,7 @@ export function AccentPicker({ className }: { className?: string }) {
                   {ACCENT_LABELS[accent]}
                 </span>
                 {selectedAccent === accent && currentVoice && (
-                  <span className="text-xs uppercase tracking-wider text-muted-foreground">
+                  <span className="text-xs uppercase tracking-wider text-red-400/70">
                     {currentVoice.name}
                   </span>
                 )}

@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "concurrently -n shared,api,desktop -c blue,green,magenta \"pnpm --filter @accent-ai/shared build --watch\" \"pnpm --filter @accent-ai/api dev\" \"pnpm --filter @accent-ai/desktop dev\"",
+    "dev:desktop": "concurrently -n shared,api,desktop -c blue,green,magenta \"pnpm --filter @accent-ai/shared build --watch\" \"pnpm --filter @accent-ai/api dev\" \"pnpm --filter @accent-ai/desktop tauri:dev\"",
     "build": "pnpm --filter @accent-ai/shared build && pnpm --filter @accent-ai/api build && pnpm --filter @accent-ai/desktop build",
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",

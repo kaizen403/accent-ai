@@ -50,7 +50,7 @@ export function HistorySidebar({
             size="sm"
             onClick={onClear}
             aria-label="Clear history"
-            className="h-7 px-2 text-xs hover:text-destructive"
+            className="h-7 px-2 text-xs hover:text-red-500 hover:bg-red-950/30"
           >
             <Trash2 className="h-3.5 w-3.5 mr-1" /> Clear
           </Button>
@@ -58,7 +58,7 @@ export function HistorySidebar({
       </div>
 
       {isEmpty ? (
-        <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+        <div className="rounded-lg border border-dashed border-white/10 p-6 text-center text-sm text-zinc-600">
           <Clock className="h-5 w-5 mx-auto mb-2 opacity-60" />
           No conversions yet
         </div>
@@ -68,7 +68,7 @@ export function HistorySidebar({
             <li key={e.id}>
               <button
                 onClick={() => onReplay(e)}
-                className="w-full text-left rounded-lg border bg-card hover:bg-accent/30 transition-colors p-3 flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="w-full text-left rounded-lg border border-white/5 bg-zinc-950/60 hover:bg-red-950/20 hover:border-red-900/40 transition-colors p-3 flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="text-2xl leading-none" aria-hidden>
                   {ACCENT_FLAGS[e.accent]}

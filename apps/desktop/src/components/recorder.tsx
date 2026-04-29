@@ -107,7 +107,7 @@ export function Recorder({
       )}
     >
       {status === "error" && (
-        <div className="flex items-center gap-3 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-400">
+        <div className="flex items-center gap-3 rounded-lg border border-red-900 bg-red-950/40 px-4 py-3 text-red-200">
           <MicOff className="size-4 shrink-0" />
           <span className="text-sm font-medium">{error}</span>
         </div>
@@ -130,15 +130,15 @@ export function Recorder({
                 onClick={handleRecord}
                 className={cn(
                   "relative flex size-24 items-center justify-center rounded-full",
-                  "bg-zinc-900 dark:bg-zinc-100",
-                  "shadow-lg shadow-zinc-900/20 dark:shadow-zinc-100/10",
+                  "bg-red-600",
+                  "shadow-lg shadow-red-600/30",
                   "transition-all duration-200",
-                  "hover:scale-105 hover:shadow-xl hover:shadow-zinc-900/30 dark:hover:shadow-zinc-100/20",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 dark:focus-visible:ring-zinc-100 focus-visible:ring-offset-2",
+                  "hover:scale-105 hover:bg-red-700 hover:shadow-xl hover:shadow-red-600/40",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2 focus-visible:ring-offset-black",
                   "active:scale-95"
                 )}
               >
-                <Mic className="size-9 text-zinc-50 dark:text-zinc-900" />
+                <Mic className="size-9 text-white" />
               </button>
             ) : (
               <button
@@ -147,7 +147,7 @@ export function Recorder({
                 onClick={handleStop}
                 className={cn(
                   "relative flex size-24 items-center justify-center rounded-full",
-                  "bg-red-500 dark:bg-red-500",
+                  "bg-red-700",
                   "shadow-lg shadow-red-500/30",
                   "transition-all duration-200",
                   "hover:scale-105 hover:bg-red-600 hover:shadow-xl hover:shadow-red-500/40",
@@ -166,12 +166,12 @@ export function Recorder({
                 className={cn(
                   "font-mono text-3xl font-semibold tabular-nums tracking-tight",
                   nearLimit
-                    ? "text-red-500 dark:text-red-400"
-                    : "text-zinc-900 dark:text-zinc-50"
+                    ? "text-red-500"
+                    : "text-zinc-50"
                 )}
               >
                 {currentLabel}
-                <span className="text-base font-normal text-zinc-400 dark:text-zinc-500">
+                <span className="text-base font-normal text-zinc-500">
                   {" "}
                   / {maxLabel}
                 </span>
@@ -184,14 +184,14 @@ export function Recorder({
                 {bars.map((h, i) => (
                   <div
                     key={i}
-                    className="w-[3px] rounded-full bg-red-400 dark:bg-red-500 transition-all duration-75"
+                    className="w-[3px] rounded-full bg-red-500 transition-all duration-75"
                     style={{ height: `${Math.round(h * 40 + 4)}px` }}
                   />
                 ))}
               </div>
             </div>
           ) : (
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+            <p className="text-sm text-zinc-400">
               Tap to record
             </p>
           )}
@@ -201,10 +201,10 @@ export function Recorder({
       {status === "stopped" && result && (
         <div className="flex flex-col items-center gap-6 w-full max-w-xs">
           <div className="flex flex-col items-center gap-1">
-            <div className="font-mono text-4xl font-semibold tabular-nums text-zinc-900 dark:text-zinc-50">
+            <div className="font-mono text-4xl font-semibold tabular-nums text-zinc-50">
               {formatDuration(result.durationSeconds)}
             </div>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500 uppercase tracking-widest">
+            <p className="text-xs text-zinc-500 uppercase tracking-widest">
               recorded
             </p>
           </div>
@@ -219,7 +219,7 @@ export function Recorder({
               return (
                 <div
                   key={i}
-                  className="w-[3px] rounded-full bg-zinc-500 dark:bg-zinc-400"
+                  className="w-[3px] rounded-full bg-zinc-600"
                   style={{ height: `${Math.round(h * 40 + 4)}px` }}
                 />
               );
