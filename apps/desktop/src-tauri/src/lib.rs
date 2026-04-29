@@ -87,7 +87,7 @@ async fn save_audio_to_path(
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_fs::init())
         .invoke_handler(tauri::generate_handler![
@@ -95,7 +95,49 @@ pub fn run() {
             read_audio_from_file,
             delete_audio_file,
             save_audio_to_path
-        ])
+        ]);
+
+    #[cfg(target_os = "linux")]
+    let builder = builder.on_window_event(|_window, _event| {});
+
+    builder
+        .setup(|app| {
+            // On Linux (WebKitGTK), microphone permission requests are denied by
+            // default. Auto-grant media device access for our own window so
+            // getUserMedia() works inside the Tauri webview.
+            #[cfg(target_os = "linux")]
+            {
+                use tauri::Manager;
+                if let Some(window) = app.get_webview_window("main") {
+                    window.with_webview(|webview| {
+                        use webkit2gtk::gio::prelude::Cast;
+                        use webkit2gtk::{
+                            PermissionRequestExt, SettingsExt, UserMediaPermissionRequest,
+                            WebViewExt,
+                        };
+                        let wv = webview.inner();
+                        wv.connect_permission_request(|_wv, request| {
+                            if request
+                                .downcast_ref::<UserMediaPermissionRequest>()
+                                .is_some()
+                            {
+                                request.allow();
+                                return true;
+                            }
+                            false
+                        });
+                        if let Some(settings) = WebViewExt::settings(&wv) {
+                            settings.set_enable_media_stream(true);
+                            settings.set_enable_mediasource(true);
+                            settings.set_enable_webaudio(true);
+                            settings.set_media_playback_requires_user_gesture(false);
+                        }
+                    })
+                    .ok();
+                }
+            }
+            Ok(())
+        })
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
