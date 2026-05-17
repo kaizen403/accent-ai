@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Toaster } from "sonner";
 import { TitleBar } from "@/components/title-bar";
+import { Footer } from "@/components/footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased text-foreground bg-background min-h-screen flex flex-col overflow-hidden">
         <TitleBar />
         <main className="flex-1 overflow-y-auto">{children}</main>
+        <Footer />
         <Toaster
           richColors
           position="top-center"
