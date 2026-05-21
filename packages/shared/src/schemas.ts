@@ -18,7 +18,7 @@ export const accentEntrySchema = z.object({
 });
 
 export const accentCatalogSchema = z.object({
-  accents: z.array(accentEntrySchema).length(4),
+  accents: z.array(accentEntrySchema).length(5),
 });
 
 export const convertRequestMetaSchema = z.object({

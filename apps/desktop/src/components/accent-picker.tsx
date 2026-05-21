@@ -12,6 +12,7 @@ const ACCENT_FLAGS: Record<Accent, string> = {
   american: "🇺🇸",
   australian: "🇦🇺",
   indian: "🇮🇳",
+  german: "🇩🇪",
 };
 
 export function AccentPicker({ className }: { className?: string }) {
@@ -26,7 +27,7 @@ export function AccentPicker({ className }: { className?: string }) {
       <div
         role="radiogroup"
         aria-label="Accent"
-        className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+        className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"
       >
         {ACCENTS.map((accent) => (
           <button
