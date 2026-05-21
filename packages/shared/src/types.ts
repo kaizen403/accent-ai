@@ -1,11 +1,12 @@
 // Accent identifiers — locked to v1 set
-export type Accent = "british" | "american" | "australian" | "indian";
-export const ACCENTS = ["british", "american", "australian", "indian"] as const;
+export type Accent = "british" | "american" | "australian" | "indian" | "german";
+export const ACCENTS = ["british", "american", "australian", "indian", "german"] as const;
 export const ACCENT_LABELS: Record<Accent, string> = {
   british: "British",
   american: "American",
   australian: "Australian",
   indian: "Indian",
+  german: "German",
 };
 
 export type Gender = "male" | "female";

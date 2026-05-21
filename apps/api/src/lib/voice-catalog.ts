@@ -26,12 +26,18 @@ const indianVoices: Voice[] = [
   { voiceId: "MF3mGyEYCl7XYWbV9V6O", name: "Elli", gender: "female" },
 ];
 
+const germanVoices: Voice[] = [
+  { voiceId: "ErXwobaYiN019PkySvjV", name: "Antoni", gender: "male" },
+  { voiceId: "ThT5KcBeYPX3keUQqHPh", name: "Dorothy", gender: "female" },
+];
+
 export const ACCENT_CATALOG: AccentCatalog = {
   accents: [
     { id: "british", label: "British", voices: britishVoices },
     { id: "american", label: "American", voices: americanVoices },
     { id: "australian", label: "Australian", voices: australianVoices },
     { id: "indian", label: "Indian", voices: indianVoices },
+    { id: "german", label: "German", voices: germanVoices },
   ],
 };
 
